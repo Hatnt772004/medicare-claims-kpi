@@ -1,0 +1,43 @@
+﻿rule_id,table,rule_description,records_affected,pct_of_table,action,notes
+DQ01,bene_t,ID trùng trong cùng một năm,0,0.0,Loại nếu có,
+DQ02,bene_t,"Cờ SP_* ngoài {1,2} hoặc thiếu",0,0.0,Gắn cờ,
+DQ03,bene_t,Số tháng bảo hiểm ngoài 0-12 hoặc thiếu,0,0.0,Gắn cờ,
+DQ04,bene_t,Ngày sinh thiếu hoặc ngày mất trước ngày sinh,0,0.0,Gắn cờ,
+DQ05,bene_t,Người xuất hiện ở năm sau năm mất,0,0.0,Gắn cờ,Kỳ vọng 0
+DQ06,bene_t,Có tháng HMO > 0 (claim FFS có thể thiếu),96897,28.179,"Giữ, ghi hạn chế khi diễn giải",A009/Dictionary
+DQ07,bene_t,Giá trị MEDREIMB_* âm,197,0.057,Giữ (hợp lệ theo Codebook),A022
+DQ08,bene_year,PLAN_CVRG_MOS_NUM = 0 nhưng có PDE trong năm,11157,3.245,"Giữ, định nghĩa Part D = cột > 0 hoặc có PDE",A009
+DQ09,ip_c,"Trùng cặp (CLM_ID, SEGMENT)",0,0.0,Loại nếu có,
+DQ10,ip_c,SEGMENT 2 thiếu ngày,60,0.09,"Giữ, kế thừa năm từ segment 1",A018
+DQ11,ip_c,SEGMENT 1 thiếu ngày,0,0.0,Gắn cờ,
+DQ12,ip_c,SEGMENT 2 không có segment 1,0,0.0,Gắn cờ,A020
+DQ13,ip_c,Ngày kết thúc trước ngày bắt đầu,0,0.0,Gắn cờ,
+DQ14,ip_c,Ngày ra viện trước ngày nhập viện,0,0.0,Gắn cờ,
+DQ15,ip_c,Claim bắt đầu trước 2008-01-01 (vắt qua ranh giới năm),204,0.307,"Giữ, gán năm theo CLM_THRU_DT",A016
+DQ16,ip_c,CLM_PMT_AMT âm,58,0.087,Giữ (hợp lệ),A022
+DQ17,ip_c,Số ngày nằm viện lệch hơn 1 so với (ra viện - nhập viện),2258,3.396,"Chỉ để biết, không dùng làm ngưỡng cứng",Dictionary
+DQ18,ip_c,DESYNPUF_ID không có trong Beneficiary,0,0.0,Gắn cờ,
+DQ19,ip_c,Claim sau ngày mất,0,0.0,Gắn cờ,
+DQ20,op_c,"Trùng cặp (CLM_ID, SEGMENT)",0,0.0,Loại nếu có,
+DQ21,op_c,SEGMENT 2 thiếu ngày,11201,1.413,"Giữ, kế thừa năm từ segment 1",A018
+DQ22,op_c,SEGMENT 1 thiếu ngày,0,0.0,Gắn cờ,
+DQ23,op_c,SEGMENT 2 không có segment 1 (không gán được năm),192,0.024,"Gắn cờ, loại khỏi chuỗi theo năm/tháng",A020
+DQ24,op_c,Ngày kết thúc trước ngày bắt đầu,0,0.0,Gắn cờ,
+DQ25,op_c,CLM_PMT_AMT âm,2557,0.323,Giữ (hợp lệ),A022
+DQ26,op_c,DESYNPUF_ID không có trong Beneficiary,0,0.0,Gắn cờ,
+DQ27,op_c,Claim sau ngày mất,0,0.0,Gắn cờ,
+DQ28,pde_c,PDE_ID trùng,0,0.0,Loại nếu có,
+DQ29,pde_c,Ngày thiếu hoặc ngoài 2008-2010,0,0.0,Gắn cờ,
+DQ30,pde_c,Tự trả > tổng chi phí,288824,5.194,"Giữ, gắn cờ; K09 tính hai bản",A021
+DQ31,pde_c,...trong đó tổng = 0 và tự trả > 0,127588,2.294,Như trên,A021
+DQ32,pde_c,Tổng = 0 và tự trả = 0,423230,7.61,"Giữ, báo cáo số lượng",A019
+DQ33,pde_c,Số tiền âm,0,0.0,Gắn cờ,
+DQ34,pde_c,DESYNPUF_ID không có trong Beneficiary,0,0.0,Gắn cờ,
+DQ35,pde_c,PDE sau ngày mất,0,0.0,Gắn cờ,
+DQ36,carrier_c,CLM_ID trùng (cả A và B),0,0.0,Loại nếu có,A007
+DQ37,carrier_c,Ngày thiếu hoặc kết thúc trước bắt đầu,0,0.0,Gắn cờ,
+DQ38,carrier_c,Tổng tiền Medicare của claim âm,0,0.0,Giữ (hợp lệ),A022
+DQ39,carrier_c,DESYNPUF_ID không có trong Beneficiary,0,0.0,Gắn cờ,
+DQ40,carrier_c,Claim sau ngày mất,0,0.0,Gắn cờ,
+DQ41,ip_c,SEGMENT 2 có tiền nhưng không nằm trong tổng Beneficiary,59,0.089,"Giữ trong claims, không cộng vào chi phí theo năm",A018
+DQ42,op_c,SEGMENT 2 có tiền nhưng không nằm trong tổng Beneficiary,10968,1.384,"Giữ trong claims, không cộng vào chi phí theo năm",A018
